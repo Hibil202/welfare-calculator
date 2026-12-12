@@ -1127,9 +1127,9 @@
     initAds();
     initAffiliate();
 
-    // 분석 도구가 설정되어 있으면 삽입
+    // 분석 도구가 설정되어 있으면 삽입 (각 페이지 <head>의 고정 GA4 태그가 있으면 중복 집계 방지를 위해 건너뜀)
     var ga = window.SITE_CONFIG && window.SITE_CONFIG.analytics && window.SITE_CONFIG.analytics.ga4;
-    if (ga) {
+    if (ga && !window.__GA4_STATIC) {
       var g = document.createElement('script');
       g.async = true;
       g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga);

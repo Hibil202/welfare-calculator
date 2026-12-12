@@ -68,6 +68,7 @@ window.SITE_CONFIG = {
 
   analytics: {
     // Google Analytics 4 측정 ID (예: 'G-XXXXXXXXXX'). 비우면 삽입하지 않습니다.
-    ga4: ''
+    // 실제 태그는 각 페이지 <head>에 고정 삽입되어 있고, 여기 값은 참고용입니다.
+    ga4: 'G-KHGJPR4GH3'
   }
 };
