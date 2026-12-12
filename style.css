@@ -797,3 +797,10 @@ details.faq .a p:last-child { margin-bottom: 0; }
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* 글자 크게 보기 */
+html.big { --fs: 20px; }
+html.big body { font-size: 20px; }
+.fs-btn { font: inherit; font-size: 14px; font-weight: 700; padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--navy-100, #dbe3ee); background: #fff; color: inherit; cursor: pointer; }
+.fs-btn b { font-size: 17px; }
+html.big .fs-btn { background: var(--navy-100, #dbe3ee); }
