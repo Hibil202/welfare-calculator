@@ -803,3 +803,16 @@ html.big{zoom:1.18}
 .fs-btn { font: inherit; font-size: 14px; font-weight: 700; padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--navy-100, #dbe3ee); background: #fff; color: inherit; cursor: pointer; }
 .fs-btn b { font-size: 17px; }
 html.big .fs-btn { background: var(--navy-100, #dbe3ee); }
+
+/* 휴대폰: 메뉴를 한 줄 가로 스크롤로, 머리글은 화면을 덜 차지하게 */
+@media (max-width: 719px) {
+  .site-header { position: relative; }
+  .header-inner { gap: 8px; min-height: 0; padding-top: 10px; padding-bottom: 6px; }
+  .site-nav {
+    flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 36px);
+    margin: 0 -18px; padding: 0 18px 4px; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch; align-items: center;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a, .fs-btn { flex: 0 0 auto; white-space: nowrap; }
+}
