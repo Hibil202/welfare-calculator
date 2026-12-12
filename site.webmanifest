@@ -1,0 +1,22 @@
+{
+ "name": "복지계산기 - 장애인 복지·감면 한 번에",
+ "short_name": "복지계산기",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#0f2e52",
+ "lang": "ko",
+ "icons": [
+  {
+   "src": "assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
