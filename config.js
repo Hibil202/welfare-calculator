@@ -13,8 +13,8 @@ window.SITE_CONFIG = {
   dataAsOf: '2026-12',
 
   ads: {
-    // 1) Google AdSense — 승인 후 아래 두 값을 채우면 전 영역에 자동 삽입됩니다.
-    adsenseClient: '', // 예: 'ca-pub-1234567890123456'
+    // 1) Google AdSense — 승인 후 slots 를 채우면 전 영역에 광고가 삽입됩니다.
+    adsenseClient: 'ca-pub-6357760379773666', // 사이트 소유권 확인 완료용 게시자 ID
     adsenseSlots: {
       top: '', // 예: '1234567890'
       mid: '',

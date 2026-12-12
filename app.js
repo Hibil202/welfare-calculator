@@ -980,7 +980,7 @@
     var adsenseReady = !!cfg.adsenseClient;
     var adfitReady = !!(cfg.adfitUnits && Object.keys(cfg.adfitUnits).some(function (k) { return cfg.adfitUnits[k]; }));
 
-    if (adsenseReady) {
+    if (adsenseReady && !document.querySelector('script[src*="adsbygoogle.js"]')) {
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(cfg.adsenseClient);
