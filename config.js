@@ -9,7 +9,7 @@
 window.SITE_CONFIG = {
   siteName: '복지계산기',
   siteUrl: '', // 배포 후 주소 입력 (예: https://welfare-calculator.pages.dev)
-  contactEmail: '', // 문의 받을 이메일 (비우면 contact.html 의 안내 문구만 보임)
+  contactEmail: 'skysong90@gmail.com', // 문의 받을 이메일
   dataAsOf: '2026-12',
 
   ads: {
