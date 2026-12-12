@@ -990,7 +990,7 @@
     if (adfitReady) {
       var k = document.createElement('script');
       k.async = true;
-      k.src = '//t1.daumcdn.net/kas/static/ba.min.js';
+      k.src = 'https://t1.daumcdn.net/kas/static/ba.min.js';
       document.head.appendChild(k);
     }
 
