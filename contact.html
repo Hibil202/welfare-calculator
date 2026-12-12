@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문의 — 오류 제보와 제안 | 복지계산기</title>
+<meta name="description" content="복지계산기 문의 안내. 내용 오류·제도 변경 제보·링크 오류를 알리는 방법과, 사이트가 하지 않는 일(신청 대행·법률 상담)을 안내합니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0f2e52">
+<meta property="og:type" content="article">
+<meta property="og:title" content="문의 — 오류 제보와 제안">
+<meta property="og:description" content="복지계산기 문의 안내. 내용 오류·제도 변경 제보·링크 오류를 알리는 방법과, 사이트가 하지 않는 일(신청 대행·법률 상담)을 안내합니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="복지계산기 홈">
+      <span class="brand-mark" aria-hidden="true">♿</span>
+      <span class="brand-text"><strong>복지계산기</strong><small>장애인 감면 한눈에</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">계산기</a>
+      <a href="guides/index.html">가이드</a>
+      <a href="guides/checklist.html">신청 체크리스트</a>
+      <a href="guides/faq.html">FAQ</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap wrap--narrow">
+<p class="breadcrumb"><a href="index.html">홈</a> <span aria-hidden="true">›</span> <span aria-current="page">문의</span></p>
+<h1>문의</h1>
+<p class="lede">내용 오류, 제도 변경 제보, 링크 오류, 계산 결과가 이상한 경우 알려 주세요. 확인 후 고치겠습니다.</p>
+
+<h2>이메일</h2>
+<p id="contactEmailLine" class="panel" style="padding:16px">문의 창구를 준비하고 있습니다. 공개되기 전까지는 각 기관(한전 123, 통신 1523, 주민센터)에 직접 문의해 주세요.</p>
+
+<h2>이렇게 알려 주시면 빠릅니다</h2>
+<ul>
+<li><strong>어느 페이지</strong>인지 (예: 전기요금 가이드)</li>
+<li><strong>어떤 내용</strong>이 잘못됐는지 (가능하면 근거 자료 링크)</li>
+<li>계산 결과 문제라면 <strong>입력한 조건</strong>(장애 정도·거주지·가구 유형·요금)</li>
+</ul>
+
+<h2>이 사이트가 하지 않는 일</h2>
+<ul>
+<li>감면·지원 <strong>신청 대행</strong>은 하지 않습니다. 신청은 본인 또는 가족이 해당 기관에 해야 합니다.</li>
+<li>법률·세무·의료 상담을 제공하지 않습니다.</li>
+<li>개인정보(주민등록번호, 장애인등록번호 등)를 이메일로 보내지 마세요. 답변에 필요하지 않습니다.</li>
+</ul>
+
+<h2>먼저 확인해 보세요</h2>
+<p>계산 결과가 예상과 다르다면 <a href="guides/faq.html">자주 묻는 질문</a>과 <a href="about.html">계산 방식 안내</a>를 먼저 봐 주세요. 요금이 한도보다 적으면 금액이 작게 나오는 것이 정상입니다.</p>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var cfg = window.SITE_CONFIG || {};
+  var el = document.getElementById('contactEmailLine');
+  if (!el || !cfg.contactEmail) return;
+  var mail = String(cfg.contactEmail);
+  el.innerHTML = '이메일: <a href="mailto:' + mail + '">' + mail + '</a><br><span class="small">보통 3일 안에 답장합니다. 광고·제휴 제안도 이 주소로 받습니다.</span>';
+});
+</script>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p style="margin:0 0 6px"><strong>복지계산기</strong></p>
+        <p style="margin:0">장애인 감면과 지원 제도를 한 곳에서 확인하는 무료 도구입니다. 정부·공공기관 공식 사이트가 아니며, 안내는 참고용입니다.</p>
+      </div>
+      <nav aria-label="바닥글 메뉴">
+        <p class="footer-nav-head">가이드</p>
+        <div class="footer-links">
+          <a href="guides/index.html">전체 가이드</a>
+          <a href="guides/checklist.html">신청 체크리스트</a>
+          <a href="guides/faq.html">FAQ</a>
+        </div>
+        <p class="footer-nav-head" style="margin-top:12px">사이트</p>
+        <div class="footer-links">
+          <a href="about.html">소개</a>
+          <a href="contact.html">문의</a>
+          <a href="privacy.html">개인정보처리방침</a>
+          <a href="terms.html">이용약관</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>이 사이트의 계산 결과는 추정치이며, 실제 감면 여부와 금액은 신청 기관의 자격 확인 결과에 따릅니다.</p>
+      <p>© 2026 복지계산기. 본문 내용은 출처를 밝혀 인용해 주세요.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+</body>
+</html>

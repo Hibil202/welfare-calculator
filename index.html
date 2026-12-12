@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장애인 복지·감면 계산기 2026 | 전기·가스·통신·자동차·교통 감면 한 번에</title>
+<meta name="description" content="장애 정도와 거주지, 가구 조건만 넣으면 전기요금·도시가스·통신비·자동차세·고속도로·지하철 감면액을 한 번에 계산합니다. 항목별 신청처와 2026년 기준 금액도 함께 확인하세요.">
+<meta name="keywords" content="장애인 복지 감면, 전기요금 감지할인, 도시가스 경감, 통신비 감면, 장애인 자동차세 면제, 고속도로 통행료 할인, 보조공학기기, 장애인 개인예산제">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0f2e52">
+<meta property="og:type" content="website">
+<meta property="og:title" content="장애인 복지·감면 계산기 2026">
+<meta property="og:description" content="전기·가스·통신·자동차·교통까지, 나에게 해당하는 감면을 한 번에 계산하고 신청처까지 확인하세요.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "장애인 복지·감면 계산기",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "모든 웹 브라우저",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "장애 정도·거주지·가구 조건으로 전기요금, 도시가스, 통신비, 자동차세, 고속도로·지하철 감면액을 계산하는 무료 도구",
+  "featureList": "전기요금 복지할인, 도시가스 요금경감, 통신요금 감면, 자동차 취득세·자동차세·개별소비세 면제, 고속도로 통행료, 공영주차장, 도시철도 무임, 보조공학기기 지원"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="복지계산기 홈">
+      <span class="brand-mark" aria-hidden="true">♿</span>
+      <span class="brand-text"><strong>복지계산기</strong><small>장애인 감면 한눈에</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html" aria-current="page">계산기</a>
+      <a href="guides/index.html">가이드</a>
+      <a href="guides/checklist.html">신청 체크리스트</a>
+      <a href="guides/faq.html">FAQ</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">2026년 12월 기준 · 무료 · 회원가입 없음</p>
+      <h1>장애인 감면, <span class="hl">받을 수 있는데</span><br>모르고 지나치는 돈이 있습니다</h1>
+      <p class="lede">전기·도시가스·통신비부터 자동차 세금, 고속도로·지하철까지. 조건 몇 가지만 넣으면 <strong>1년에 얼마를 아낄 수 있는지</strong>와 <strong>어디서 신청하는지</strong>를 한 번에 보여 드립니다.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#calculator">내 감면액 계산하기</a>
+        <a class="btn btn-ghost" href="guides/checklist.html">신청 체크리스트 보기</a>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="top" aria-hidden="true"></div>
+
+    <section class="calc" id="calculator">
+      <div class="calc-grid">
+        <form class="panel" id="calcForm" novalidate>
+          <div class="panel-head">
+            <h2>내 조건 넣기</h2>
+            <p class="small" style="margin:0">입력한 내용은 <strong>내 브라우저에만</strong> 저장됩니다</p>
+          </div>
+
+          <fieldset>
+            <legend><span class="step">1</span>장애 정도와 유형</legend>
+            <div class="field">
+              <span class="field-label">장애 정도</span>
+              <div class="segmented segmented--2">
+                <label><input type="radio" name="severity" value="severe" checked><span class="dot"></span><span class="seg-text">심한 장애<small>예전 1~3급, 시각 4급 포함</small></span></label>
+                <label><input type="radio" name="severity" value="mild"><span class="dot"></span><span class="seg-text">심하지 않은 장애<small>예전 4~6급</small></span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="dtype">장애 유형</label>
+              <select id="dtype">
+                <option>지체장애</option>
+                <option>뇌병변장애</option>
+                <option>시각장애</option>
+                <option>청각장애</option>
+                <option>언어장애</option>
+                <option>지적장애</option>
+                <option>자폐성장애</option>
+                <option>정신장애</option>
+                <option>신장장애</option>
+                <option>심장장애</option>
+                <option>호흡기장애</option>
+                <option>간장애</option>
+                <option>안면장애</option>
+                <option>장루·요루장애</option>
+                <option>뇌전증장애</option>
+                <option>기타</option>
+              </select>
+              <span class="hint">유형에 따라 받을 수 있는 항목이 조금씩 다릅니다(예: 청각·언어장애 문자이용료 70%).</span>
+            </div>
+            <div class="field">
+              <span class="field-label">거주지</span>
+              <div class="input-row input-row--2">
+                <div>
+                  <label class="sr-only" for="sido">시·도</label>
+                  <select id="sido"></select>
+                </div>
+                <div>
+                  <label class="sr-only" for="sigungu">시·군·구</label>
+                  <select id="sigungu"></select>
+                </div>
+              </div>
+              <span class="hint">공영주차장 감면율과 개인예산제 참여 지역은 시·군·구별로 다릅니다.</span>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="step">2</span>가구와 난방</legend>
+            <div class="field">
+              <label for="household">가구 유형</label>
+              <select id="household">
+                <option value="general">일반 가구</option>
+                <option value="basic">기초생활수급 (생계·의료급여)</option>
+                <option value="housing">기초생활수급 (주거급여)</option>
+                <option value="education">기초생활수급 (교육급여)</option>
+                <option value="near_poor">차상위계층</option>
+                <option value="multi">다자녀 (자녀 3명 이상)</option>
+              </select>
+              <span class="hint">기초·차상위는 장애인 감면과 별도로 요금 감면이 더 큽니다. 둘 중 유리한 쪽으로 계산합니다.</span>
+            </div>
+            <div class="field">
+              <label class="check" for="family5">
+                <input type="checkbox" id="family5">
+                <span>5인 이상 가구<small>전기요금 30% 추가 감면(월 16,000원 한도)</small></span>
+              </label>
+            </div>
+            <div class="field">
+              <label class="check" for="energyVoucher">
+                <input type="checkbox" id="energyVoucher">
+                <span>에너지바우처를 받고 있음<small>도시가스 동절기 한도가 달라집니다(수급자)</small></span>
+              </label>
+            </div>
+            <div class="field">
+              <label for="heating">난방 방식</label>
+              <select id="heating">
+                <option value="citygas">도시가스 (개별난방·취사 겸용)</option>
+                <option value="district">지역난방 (아파트 단지 난방)</option>
+                <option value="none">도시가스 미사용 (LPG·기름·전기)</option>
+              </select>
+            </div>
+            <div class="field">
+              <span class="field-label">거주 형태</span>
+              <div class="segmented segmented--3">
+                <label><input type="radio" name="tenure" value="own" checked><span class="dot"></span><span class="seg-text">자가</span></label>
+                <label><input type="radio" name="tenure" value="rent"><span class="dot"></span><span class="seg-text">전세·월세</span></label>
+                <label><input type="radio" name="tenure" value="public"><span class="dot"></span><span class="seg-text">공공임대</span></label>
+              </div>
+              <span class="hint">고객번호 명의, 시설 개선 요청 방법이 달라집니다.</span>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="step">3</span>한 달 요금</legend>
+            <p class="hint" style="margin:-4px 0 12px">고지서에 나온 평균 금액을 넣으면 됩니다. 모르면 그대로 두세요.</p>
+            <div class="input-row input-row--2">
+              <div class="field">
+                <label for="elecOther">전기요금 (그 외 달)</label>
+                <div class="money-field"><input type="text" inputmode="numeric" data-money id="elecOther" value="40000" autocomplete="off"><span class="unit">원</span></div>
+              </div>
+              <div class="field">
+                <label for="elecSummer">전기요금 (7~9월)</label>
+                <div class="money-field"><input type="text" inputmode="numeric" data-money id="elecSummer" value="65000" autocomplete="off"><span class="unit">원</span></div>
+              </div>
+            </div>
+            <div id="gasFields">
+              <div class="input-row input-row--2">
+                <div class="field">
+                  <label for="gasWinter">도시가스 (12~3월)</label>
+                  <div class="money-field"><input type="text" inputmode="numeric" data-money id="gasWinter" value="90000" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+                <div class="field">
+                  <label for="gasOther">도시가스 (그 외 달)</label>
+                  <div class="money-field"><input type="text" inputmode="numeric" data-money id="gasOther" value="30000" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="input-row input-row--2">
+              <div class="field">
+                <label for="mobile">휴대폰 요금</label>
+                <div class="money-field"><input type="text" inputmode="numeric" data-money id="mobile" value="55000" autocomplete="off"><span class="unit">원</span></div>
+              </div>
+              <div class="field">
+                <label for="internet">인터넷 요금</label>
+                <div class="money-field"><input type="text" inputmode="numeric" data-money id="internet" value="25000" autocomplete="off"><span class="unit">원</span></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="landline">유선전화 요금 (없으면 0)</label>
+              <div class="money-field"><input type="text" inputmode="numeric" data-money id="landline" value="0" autocomplete="off"><span class="unit">원</span></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="step">4</span>차량</legend>
+            <div class="segmented">
+              <label><input type="radio" name="car" value="none" checked><span class="dot"></span><span class="seg-text">차량 없음</span></label>
+              <label><input type="radio" name="car" value="under"><span class="dot"></span><span class="seg-text">2,000cc 이하 승용차<small>7~10인승 승용·승합·1톤 화물도 포함</small></span></label>
+              <label><input type="radio" name="car" value="over"><span class="dot"></span><span class="seg-text">2,000cc 초과 승용차</span></label>
+            </div>
+            <div class="subfields" id="carDetail" hidden>
+              <div class="input-row input-row--2">
+                <div class="field">
+                  <label for="carCc">배기량 (cc)</label>
+                  <div class="money-field"><input type="text" inputmode="numeric" data-money id="carCc" value="1600" autocomplete="off"><span class="unit">cc</span></div>
+                </div>
+                <div class="field">
+                  <label for="carAge">차령 (년)</label>
+                  <div class="money-field"><input type="text" inputmode="numeric" data-money id="carAge" value="1" autocomplete="off"><span class="unit">년</span></div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="carPrice">차량 가격 (구입가, 부가세 포함)</label>
+                <div class="money-field"><input type="text" inputmode="numeric" data-money id="carPrice" value="30000000" autocomplete="off"><span class="unit">원</span></div>
+                <span class="hint">취득세·개별소비세 면제액을 계산할 때 씁니다.</span>
+              </div>
+              <label class="check" for="buyingCar">
+                <input type="checkbox" id="buyingCar">
+                <span>올해 차를 새로 살 예정<small>체크하면 취득세·개별소비세 면제액을 연간 합계에 넣습니다</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="step">5</span>이동·이용 (선택)</legend>
+            <p class="hint" style="margin:-4px 0 12px">실제로 쓰는 만큼 넣으면 절감액이 커집니다. 모르면 0으로 두세요.</p>
+            <div class="input-row input-row--2">
+              <div class="field">
+                <label for="tollMonthly">고속도로 통행료 (월)</label>
+                <div class="money-field"><input type="text" inputmode="numeric" data-money id="tollMonthly" value="0" autocomplete="off"><span class="unit">원</span></div>
+              </div>
+              <div class="field">
+                <label for="parkingMonthly">공영주차장 요금 (월)</label>
+                <div class="money-field"><input type="text" inputmode="numeric" data-money id="parkingMonthly" value="0" autocomplete="off"><span class="unit">원</span></div>
+              </div>
+            </div>
+            <div class="input-row input-row--2">
+              <div class="field">
+                <label for="subwayMonthly">지하철 요금 (월)</label>
+                <div class="money-field"><input type="text" inputmode="numeric" data-money id="subwayMonthly" value="0" autocomplete="off"><span class="unit">원</span></div>
+              </div>
+              <div class="field">
+                <label for="railYearly">기차 이용요금 (연)</label>
+                <div class="money-field"><input type="text" inputmode="numeric" data-money id="railYearly" value="0" autocomplete="off"><span class="unit">원</span></div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="step">6</span>보조공학기기 (선택)</legend>
+            <div class="field">
+              <label class="check" for="assistivePlan">
+                <input type="checkbox" id="assistivePlan">
+                <span>보조공학기기를 살 예정<small>한국장애인고용공단 지원금을 계산합니다</small></span>
+              </label>
+            </div>
+            <div class="subfields" id="assistiveDetail" hidden>
+              <div class="field" style="margin-bottom:0">
+                <label for="assistivePrice">기기 가격</label>
+                <div class="money-field"><input type="text" inputmode="numeric" data-money id="assistivePrice" value="3000000" autocomplete="off"><span class="unit">원</span></div>
+                <span class="hint">130만 원 이하 90%, 130만 원 초과분 95% 지원(최대 1,500만/2,000만 원).</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="showResultBtn">결과 보기</button>
+            <button type="button" class="btn btn-ghost" id="resetBtn">처음부터 다시 입력</button>
+          </div>
+          <p class="hint" style="margin-top:10px">입력하는 대로 오른쪽(모바일은 아래) 결과가 바뀝니다. <strong>결과 보기</strong>를 누르면 결과로 이동합니다.</p>
+        </form>
+
+        <aside class="calc-results" aria-label="계산 결과">
+          <noscript>
+            <div class="panel" style="margin-bottom:14px">
+              <h2 style="margin-top:0;font-size:19px">자바스크립트를 켜 주세요</h2>
+              <p class="small" style="margin:0">이 계산기는 브라우저에서 직접 계산합니다. 자바스크립트가 꺼져 있으면 금액을 보여 드릴 수 없습니다. 켜면 바로 계산됩니다. 금액과 신청 방법은 <a href="guides/index.html">가이드</a>에서도 확인할 수 있습니다.</p>
+            </div>
+          </noscript>
+          <div id="results"></div>
+          <div class="ad-slot" data-slot="result" aria-hidden="true"></div>
+          <div id="affiliate"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section>
+      <h2>이 계산기는 무엇을 계산하나요</h2>
+      <p>장애인 감면은 담당 기관이 8곳 넘게 흩어져 있습니다. 전기요금은 한국전력, 도시가스는 도시가스 회사나 주민센터, 통신비는 통신 3사, 자동차 세금은 시·군·구 차량등록사업소, 고속도로는 도로공사, 보조공학기기는 한국장애인고용공단입니다. 한 곳에서 안내받기 어렵다 보니 <strong>자격이 있어도 신청하지 않아 못 받는 경우</strong>가 많습니다.</p>
+      <p>이 계산기는 장애 정도(심한 장애·심하지 않은 장애), 거주 시·군·구, 가구 유형, 난방 방식, 월 요금, 차량 여부를 입력받아 2026년 12월 기준 고시·조례 금액으로 항목별 감면액을 계산합니다. 결과 화면에서는 항목마다 <strong>왜 그 금액이 나왔는지</strong>, <strong>어디서 신청하는지</strong>, <strong>대상이 아닌 항목은 왜 아닌지</strong>를 함께 보여 줍니다.</p>
+      <ul>
+        <li><strong>매달 줄어드는 돈</strong> — 전기요금, 도시가스, 통신비, 지하철·통행료·주차료</li>
+        <li><strong>1년에 한 번</strong> — 자동차세, 철도 할인</li>
+        <li><strong>살 때 한 번</strong> — 취득세, 개별소비세·교육세</li>
+        <li><strong>현금 절약과 별도</strong> — 보조공학기기 지원, 장애인 개인예산제</li>
+      </ul>
+      <div class="note">
+        <p><strong>중요:</strong> 계산 결과는 <strong>추정치</strong>입니다. 실제 감면은 자격 확인 결과, 실제 요금, 지자체 조례에 따라 달라집니다. 그리고 어떤 감면도 <strong>신청하지 않으면 자동으로 적용되지 않습니다</strong>(예외: 고속도로 하이패스 감면 등록 후 자동 적용).</p>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-slot="mid" aria-hidden="true"></div>
+
+    <section>
+      <h2>2026년 장애인 감면·지원 한눈에 보기</h2>
+      <p>계산기가 쓰는 기준 금액입니다. 자세한 조건은 항목별 가이드에서 확인하세요.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>2026년 12월 확인 기준 · 장애의 정도가 심한 장애인 기준</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col" class="num">금액</th><th scope="col">신청처</th><th scope="col">가이드</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">전기요금 복지할인</th><td class="num">월 16,000원<br>(7~9월 20,000원)</td><td>한전 123 · 사이버지점</td><td><a href="guides/electricity.html">보기</a></td></tr>
+            <tr><th scope="row">도시가스 요금 경감</th><td class="num">동절기 월 72,000원<br>그 외 월 9,900원</td><td>주민센터 · 정부24</td><td><a href="guides/gas.html">보기</a></td></tr>
+            <tr><th scope="row">통신요금 감면</th><td class="num">휴대폰 35%<br>인터넷 30%</td><td>114 · ARS 1523 · 복지로</td><td><a href="guides/telecom.html">보기</a></td></tr>
+            <tr><th scope="row">자동차 취득세·자동차세</th><td class="num">1대 전액 면제<br>(2027년 12월 31일까지)</td><td>차량등록사업소</td><td><a href="guides/car-tax.html">보기</a></td></tr>
+            <tr><th scope="row">개별소비세·교육세</th><td class="num">개별소비세 500만 원 한도</td><td>관할 세무서</td><td><a href="guides/car-tax.html">보기</a></td></tr>
+            <tr><th scope="row">고속도로 통행료</th><td class="num">50%</td><td>행정복지센터 · 도로공사</td><td><a href="guides/transport.html">보기</a></td></tr>
+            <tr><th scope="row">도시철도(지하철)</th><td class="num">전액(무임)</td><td>주민센터 · 복지로</td><td><a href="guides/transport.html">보기</a></td></tr>
+            <tr><th scope="row">공영주차장</th><td class="num">보통 50%<br>(조례별 상이)</td><td>현장 증빙 제시</td><td><a href="guides/transport.html">보기</a></td></tr>
+            <tr><th scope="row">철도(KTX·무궁화)</th><td class="num">50%<br>(보호자 1인 포함)</td><td>코레일</td><td><a href="guides/transport.html">보기</a></td></tr>
+            <tr><th scope="row">보조공학기기</th><td class="num">1인당 1,500만 원<br>(중증 2,000만 원)</td><td>한국장애인고용공단</td><td><a href="guides/assistive-devices.html">보기</a></td></tr>
+            <tr><th scope="row">장애인 개인예산제</th><td class="num">바우처 급여의 20%</td><td>행정복지센터</td><td><a href="guides/personal-budget.html">보기</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>신청은 이렇게 하세요</h2>
+      <ol class="steps">
+        <li><strong>내 자격부터 확인</strong> — 장애인등록증(복지카드)과 주민등록등본을 준비합니다. 대부분의 감면은 행정정보로 자격이 확인되어 서류가 거의 필요 없습니다.</li>
+        <li><strong>요금 감면을 먼저 신청</strong> — 전기(한전 123), 도시가스(주민센터·정부24), 통신(114·1523). 한 번 신청하면 자격이 유지되는 동안 매달 자동 적용됩니다.</li>
+        <li><strong>세금·교통은 따로</strong> — 자동차 세금은 차량등록사업소, 통행료·지하철은 장애인 통합복지카드(전국호환 교통복지카드) 발급으로 처리합니다.</li>
+        <li><strong>빠진 항목 점검</strong> — 계산기 아래 '대상이 아닌 항목'을 펼쳐 왜 해당되지 않는지 확인하세요. 조건이 바뀌면 받을 수 있습니다.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>자주 틀리는 5가지</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>1. 신청하지 않으면 0원</h3>
+          <p class="small" style="margin:0">장애 등록을 해도 요금 감면은 자동으로 되지 않습니다. 신청한 달부터 적용되고, 지난 달로 거슬러 받는 소급은 원칙적으로 없습니다.</p>
+        </div>
+        <div class="panel">
+          <h3>2. '심한 장애'만 되는 항목이 있음</h3>
+          <p class="small" style="margin:0">전기·도시가스·자동차 세금은 장애의 정도가 심한 장애인이 대상입니다. 통신비·지하철·통행료는 등록 장애인이면 정도와 무관합니다.</p>
+        </div>
+        <div class="panel">
+          <h3>3. 감면끼리 겹치지 않음</h3>
+          <p class="small" style="margin:0">기초수급과 장애인 감면을 동시에 받을 수 없고, 유리한 한 가지만 적용됩니다. 다만 전기요금은 기초·차상위에 한해 다자녀·대가족 할인이 중복됩니다.</p>
+        </div>
+        <div class="panel">
+          <h3>4. 2,000cc 초과는 대상 아님</h3>
+          <p class="small" style="margin:0">승용차 기준입니다. 7~10인승 승용차, 15인승 이하 승합차, 1톤 이하 화물차는 배기량 제한 없이 대상입니다.</p>
+        </div>
+        <div class="panel">
+          <h3>5. 명의와 공동명의</h3>
+          <p class="small" style="margin:0">본인 명의 또는 같은 세대 가족과의 공동명의 1대만 인정됩니다. 등록일부터 1년 안에 팔면 취득세를 추징합니다.</p>
+        </div>
+        <div class="panel">
+          <h3>+ 통신은 1회선</h3>
+          <p class="small" style="margin:0">이동전화 감면은 1인 1회선입니다. 인터넷·TV 감면은 다른 할인과 중복되지 않습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>항목별 자세한 가이드</h2>
+      <p>계산 결과가 왜 그렇게 나왔는지, 실제로 신청할 때 무엇을 준비해야 하는지 정리했습니다.</p>
+      <div class="card-grid">
+        <a class="gcard" href="guides/electricity.html"><span class="k">요금</span><span class="t">전기요금 복지할인 총정리</span><span class="d">월 16,000원, 여름철 20,000원. 신청 한 번으로 매달 자동 적용됩니다.</span></a>
+        <a class="gcard" href="guides/gas.html"><span class="k">요금</span><span class="t">도시가스 요금 경감</span><span class="d">동절기 72,000원, 그 외 9,900원. 기본요금은 할인 대상이 아닙니다.</span></a>
+        <a class="gcard" href="guides/telecom.html"><span class="k">요금</span><span class="t">통신비 35% 감면</span><span class="d">휴대폰 35%, 인터넷 30%. ARS 1523으로 3분이면 신청됩니다.</span></a>
+        <a class="gcard" href="guides/car-tax.html"><span class="k">세금</span><span class="t">자동차 세금 면제 기준</span><span class="d">취득세·자동차세·개별소비세. 2,000cc와 명의 요건을 정리했습니다.</span></a>
+        <a class="gcard" href="guides/transport.html"><span class="k">교통</span><span class="t">통행료·지하철·주차 감면</span><span class="d">고속도로 50%, 지하철 무임, 공영주차장 50%와 카드 발급 방법.</span></a>
+        <a class="gcard" href="guides/assistive-devices.html"><span class="k">지원</span><span class="t">보조공학기기 신청 방법</span><span class="d">1,500만/2,000만 원 한도와 90%·95% 지원 계산식.</span></a>
+        <a class="gcard" href="guides/personal-budget.html"><span class="k">지원</span><span class="t">장애인 개인예산제 안내</span><span class="d">내 바우처 급여의 20%를 직접 고르는 제도, 참여 지역 목록.</span></a>
+        <a class="gcard" href="guides/daejeon-seogu.html"><span class="k">지역</span><span class="t">대전 서구 장애인 혜택</span><span class="d">서구 조례 기준 주차 감면과 대전시 교통복지카드 안내.</span></a>
+        <a class="gcard" href="guides/application.html"><span class="k">신청</span><span class="t">신청 창구 총정리</span><span class="d">정부24·복지로·보조금24·주민센터, 어디서 무엇을 하나.</span></a>
+      </div>
+    </section>
+
+    <section>
+      <h2>자주 묻는 질문</h2>
+      <details class="faq"><summary>계산 결과대로 실제로 그만큼 아낄 수 있나요?</summary><div class="a"><p>대부분 비슷하지만 정확히 일치하지는 않습니다. 요금 감면은 '한도'라서 실제 요금이 한도보다 적으면 요금만큼만 깎입니다. 예를 들어 전기요금이 10,000원이면 16,000원을 다 받지 못합니다.</p></div></details>
+      <details class="faq"><summary>장애 등록만 하면 자동으로 감면되나요?</summary><div class="a"><p>아니요. 전기·가스·통신·자동차 세금은 모두 신청해야 적용됩니다. 신청한 달부터 적용되고 지난 사용분은 소급되지 않으므로, 자격이 생기면 바로 신청하는 편이 좋습니다.</p></div></details>
+      <details class="faq"><summary>심하지 않은 장애도 받을 수 있는 게 있나요?</summary><div class="a"><p>있습니다. 통신요금 35% 감면, 도시철도 무임, 고속도로 통행료 50%, 공영주차장 감면, 철도 할인(주중 KTX·새마을 30%, 무궁화 50%), 보조공학기기 지원이 해당됩니다. 전기·도시가스·자동차 세금은 심한 장애만 대상입니다.</p></div></details>
+      <details class="faq"><summary>입력한 정보가 저장되나요?</summary><div class="a"><p>입력값은 서버로 전송되지 않고 내 브라우저(localStorage)에만 저장됩니다. '처음부터 다시 입력'을 누르면 지워집니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 있습니다.</p></div></details>
+      <details class="faq"><summary>금액은 언제 바뀌나요?</summary><div class="a"><p>전기·도시가스 요금 감면은 산업통상부 고시와 한전 약관으로, 자동차 세금은 지방세특례제한법 개정으로 바뀝니다. 자동차 취득세·자동차세 면제는 2027년 12월 31일까지 시행이 정해져 있어 연장 여부를 그때 확인해야 합니다.</p></div></details>
+      <p class="small" style="margin-top:16px"><a href="guides/faq.html">자주 묻는 질문 전체 보기 →</a></p>
+    </section>
+
+    <section class="panel" style="margin-top:26px">
+      <h3 style="margin-top:0">데이터 출처와 한계</h3>
+      <p class="small">금액과 조건은 한국전력 복지할인 안내, 산업통상부 고시(도시가스요금 경감), 전기통신사업법 시행령 및 통신 3사 복지할인 안내, 지방세특례제한법·개별소비세법, 보건복지부 장애인복지 사업안내, 한국장애인고용공단, 한국장애인개발원 공고를 2026년 12월에 확인해 반영했습니다. 지자체 조례(공영주차장 감면율 등)는 대표값을 쓰므로 거주지 구청 안내가 우선합니다. 이 사이트는 정부나 공공기관이 운영하는 공식 사이트가 아닙니다. 자세한 내용은 <a href="about.html">소개</a>를 봐 주세요.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p style="margin:0 0 6px"><strong>복지계산기</strong></p>
+        <p style="margin:0">장애인 감면과 지원 제도를 한 곳에서 확인하는 무료 도구입니다. 정부·공공기관 공식 사이트가 아니며, 안내는 참고용입니다.</p>
+      </div>
+      <nav aria-label="바닥글 메뉴">
+        <p class="footer-nav-head">가이드</p>
+        <div class="footer-links">
+          <a href="guides/index.html">전체 가이드</a>
+          <a href="guides/checklist.html">신청 체크리스트</a>
+          <a href="guides/faq.html">FAQ</a>
+        </div>
+        <p class="footer-nav-head" style="margin-top:12px">사이트</p>
+        <div class="footer-links">
+          <a href="about.html">소개</a>
+          <a href="contact.html">문의</a>
+          <a href="privacy.html">개인정보처리방침</a>
+          <a href="terms.html">이용약관</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>이 사이트의 계산 결과는 추정치이며, 실제 감면 여부와 금액은 신청 기관의 자격 확인 결과에 따릅니다.</p>
+      <p>© 2026 복지계산기. 본문 내용은 출처를 밝혀 인용해 주세요.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

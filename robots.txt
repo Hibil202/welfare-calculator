@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 배포 후 실제 주소로 바꾸세요 (tools/set-domain.py 실행)
+Sitemap: https://hibil202.github.io/welfare-calculator/sitemap.xml
