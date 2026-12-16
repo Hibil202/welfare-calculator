@@ -35,6 +35,9 @@ window.SITE_CONFIG = {
   affiliate: {
     // 쿠팡파트너스 — enabled: true 로 바꾸고 상품을 채우면 결과 하단에 노출됩니다.
     // 링크에 본인 파트너스 ID를 넣은 쿠팡 링크를 그대로 붙여넣으면 됩니다.
+    // 유입 출처 구분: 쿠팡파트너스 채널 아이디 `webapp01`을 붙입니다.
+    //  - 기존 단축 링크 뒤에 `?subId=webapp01` 추가
+    //  - 새 링크는 partners.coupang.com 간편 링크 만들기에서 채널 아이디 `webapp01` 선택 후 생성
     coupang: {
       enabled: true,
       // 공정거래위원회 추천·보증 심사지침에 따른 대가 관계 고지 문구입니다. 지우지 마세요.
@@ -45,21 +48,21 @@ window.SITE_CONFIG = {
           title: '휴대용 경사로 (차량·계단용 접이식)',
           desc: '차에 실어 두고 계단이나 높은 문턱을 넘을 때 쓰는 접이식 경사판. 접으면 부피가 작아집니다.',
           price: '159,000원 (정가 198,750원, 20% 할인)',
-          href: 'https://link.coupang.com/a/jpYqRIMteS',
+          href: 'https://link.coupang.com/a/jpYqRIMteS?subId=webapp01',
           tag: '이동'
         },
         {
           title: '문턱 경사대 (1~7cm, 2개입)',
           desc: '집 안 문턱·화장실 턱처럼 낮은 높이를 없애는 고경도 경사대. 휠체어와 로봇청소기가 함께 지나갈 수 있습니다.',
           price: '22,800원 (정가 33,000원, 30% 할인)',
-          href: 'https://link.coupang.com/a/jpYsZFIPU4',
+          href: 'https://link.coupang.com/a/jpYsZFIPU4?subId=webapp01',
           tag: '이동'
         },
         {
           title: '충전식 LED 센서등 (모션감지, 부착형)',
           desc: '밤에 복도나 화장실로 갈 때 손대지 않아도 켜지는 충전식 센서등. 콘센트 없이 붙여 씁니다.',
           price: '6,630원 (정가 13,000원, 49% 할인)',
-          href: 'https://link.coupang.com/a/jpYuCngvsW',
+          href: 'https://link.coupang.com/a/jpYuCngvsW?subId=webapp01',
           tag: '생활'
         }
       ]

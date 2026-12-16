@@ -132,12 +132,14 @@ affiliate: {
     enabled: true,
     disclosure: '이 사이트는 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. ...',
     items: [
-      { title: '휴대용 경사로', desc: '문턱 5cm용 접이식', price: '가격은 쿠팡에서 확인', href: 'https://link.coupang.com/a/XXXX', tag: '이동' }
+      { title: '휴대용 경사로', desc: '문턱 5cm용 접이식', price: '가격은 쿠팡에서 확인', href: 'https://link.coupang.com/a/XXXX?subId=webapp01', tag: '이동' }
     ]
   }
 }
 ```
 결과 화면 하단에 카드가 생기고, **공정위 고지 문구**가 함께 표시됩니다.
+
+- 쿠팡 링크에는 웹앱 유입을 구분하는 채널 아이디 `webapp01`을 붙입니다. 기존 단축 링크 뒤에는 `?subId=webapp01`을 붙이고, 새 링크는 파트너스 간편 링크 만들기에서 채널 아이디 `webapp01`을 선택해 만듭니다.
 
 ### Google Analytics 4
 ```js
