@@ -96,10 +96,13 @@
   // 자동차 관련 (2026년)
   var CAR = {
     acqRate: 0.07, // 취득세 7% (과세표준 = 차량가격 ÷ 1.1)
+    acqRateVan: 0.05, // 비영업용 승합·화물 취득세 5%
     istexRate: 0.05, // 개별소비세 5%
     istexCap: 5000000,
     eduRate: 0.3, // 교육세 = 개별소비세의 30%
     eduCap: 1500000,
+    evTaxBase: 100000, // 전기차 비영업용 승용 자동차세 (지방세법 제127조)
+    evAcqCap: 1400000, // 일반 전기차 취득세 감면 — 취득세액 140만 원 이하 면제·초과 시 140만 원 공제 (지방세특례제한법 제66조④, 2026년 12월 31일까지 취득분)
     taxRates: [
       { max: 1000, rate: 80 },
       { max: 1600, rate: 140 },
@@ -144,6 +147,7 @@
     internet: 25000,
     landline: 0,
     car: 'none',
+    evType: 'general', // 'general' = 일반 전기승용(6인승 이하), 'multi' = 7~10인승 전기승용·15인승 이하 승합·1톤 이하 화물
     carCc: 1600,
     carAge: 1,
     carPrice: 30000000,
@@ -188,6 +192,11 @@
   function ageReduction(age) {
     if (!(age > 2)) return 0;
     return Math.min(0.5, (age - 2) * 0.05);
+  }
+
+  // 전기차 비영업용 승용 자동차세 = 100,000원 × (1 − 차령 경감) × 1.3(지방교육세 30%)
+  function evCarTax(age) {
+    return won(CAR.evTaxBase * (1 - ageReduction(num(age))) * (1 + CAR.localEduRate));
   }
 
   function assistiveSupport(price, severe) {
@@ -394,17 +403,26 @@
 
     /* ---------- 2-4. 자동차 세금 ---------- */
     (function vehicle() {
+      var isEv = i.car === 'ev';
+      var isEvMulti = isEv && i.evType === 'multi'; // 7~10인승 전기승용·15인승 이하 승합·1톤 이하 화물
       var cc = num(i.carCc) || 1600;
+      var age = num(i.carAge) || 1;
       var baseTax = cc * carTaxRate(cc);
-      var taxYear = won(baseTax * (1 - ageReduction(num(i.carAge))) * (1 + CAR.localEduRate)); // 자동차세 + 지방교육세
+      var iceTaxYear = won(baseTax * (1 - ageReduction(num(i.carAge))) * (1 + CAR.localEduRate)); // 자동차세 + 지방교육세
+      var evTaxYear = evCarTax(age); // 전기차 100,000원 + 지방교육세 30% × 차령 경감
+      var taxYear = isEv ? evTaxYear : iceTaxYear;
       var price = num(i.carPrice);
-      var acqTax = won((price / 1.1) * CAR.acqRate);
-      var istexRaw = (price / 1.1) * CAR.istexRate;
+      var acqStd = price / 1.1; // 과세표준(부가세 제외)
+      var acqTax = won(acqStd * CAR.acqRate);
+      var acqTaxVanTruck = won(acqStd * CAR.acqRateVan); // 비영업용 승합·화물 5%
+      var evAcqDiscount = won(Math.min(acqTax, CAR.evAcqCap)); // 일반 전기차 취득세 감면(최대 140만 원 공제)
+      var istexRaw = acqStd * CAR.istexRate;
       var istex = won(Math.min(istexRaw, CAR.istexCap));
       var istexEdu = won(Math.min(istexRaw * CAR.eduRate, CAR.eduCap));
+      var agePct = Math.round(ageReduction(num(i.carAge)) * 100);
 
       if (i.car === 'none') {
-        offs.push({ id: 'car', title: '자동차 취득세·자동차세·개별소비세 면제', reason: '차량이 없으면 해당 없음. 2,000cc 이하 차량을 마련하면 1대에 한해 면제됩니다.' });
+        offs.push({ id: 'car', title: '자동차 취득세·자동차세·개별소비세 면제', reason: '차량이 없으면 해당 없음. 2,000cc 이하 승용차나 7~10인승 승용·15인승 이하 승합·1톤 이하 화물(전기차 포함)을 마련하면 1대에 한해 면제됩니다.' });
         offs.push({ id: 'car_age', title: '차량 구입 시 세금', reason: '차량 미보유' });
         return;
       }
@@ -413,7 +431,8 @@
         offs.push({
           id: 'car',
           title: '자동차 취득세·자동차세·개별소비세 면제',
-          reason: '장애의 정도가 심한 장애인만 대상입니다. 심하지 않은 장애는 이 세 가지 감면을 받을 수 없습니다.',
+          reason: '장애의 정도가 심한 장애인만 대상입니다. 심하지 않은 장애는 이 세 가지 감면을 받을 수 없습니다.' +
+            (isEv ? ' 다만 전기차라면 장애 정도와 관계없이 일반 전기차 취득세 감면(최대 140만 원 공제, 2026년 12월 31일까지 취득분)을 받을 수 있습니다.' : ''),
           amountText: '연 ' + fmt(taxYear) + '원 납부 예상'
         });
         return;
@@ -423,8 +442,117 @@
         offs.push({
           id: 'car',
           title: '자동차 취득세·자동차세 면제',
-          reason: '배기량 2,000cc 초과 승용차는 대상이 아닙니다(7~10인승 승용·15인승 이하 승합·1톤 이하 화물은 배기량 제한 없음).',
+          reason: '배기량 2,000cc 초과 승용차는 대상이 아닙니다(7~10인승 승용·15인승 이하 승합·1톤 이하 화물은 배기량 제한 없음). 전기차는 차량 선택에서 "전기차 (EV)"를 골라 주세요.',
           amountText: '연 ' + fmt(taxYear) + '원 납부 예상'
+        });
+        return;
+      }
+
+      if (isEvMulti) {
+        // 7~10인승 전기승용·15인승 이하 승합·1톤 이하 화물 — 정원·적재량 기준이라 배기량과 무관하게 전액 면제
+        items.push({
+          id: 'car_tax',
+          group: 'yearly',
+          title: '자동차세 면제',
+          amount: 0,
+          annual: evTaxYear,
+          status: 'on',
+          meta: '심한 장애인 명의 또는 가족 공동명의 1대 · 전기차',
+          detail: '전기차 비영업용 자동차세 100,000원 × 1.3(지방교육세 30%)' + (agePct ? ' × 차령 경감 ' + agePct + '%' : '') + ' = 연 ' + fmt(evTaxYear) + '원',
+          note: '7~10인승 승용·15인승 이하 승합·1톤 이하 화물은 정원·적재량 기준이라 배기량이 없는 전기차도 전액 면제 대상입니다. 면제 기한은 2027년 12월 31일 등록분까지입니다.',
+          apply: [
+            { name: '위택스', url: 'https://www.wetax.go.kr' },
+            { name: '차량등록사업소', url: '' }
+          ],
+          where: '신청: 시·군·구 차량등록사업소(세무과)',
+          guide: 'guides/car-tax.html'
+        });
+
+        items.push({
+          id: 'car_acq',
+          group: 'once',
+          title: '취득세 면제',
+          amount: i.buyingCar ? acqTax : 0,
+          annual: 0,
+          once: acqTax,
+          status: i.buyingCar ? 'on' : 'partial',
+          meta: '차량 구입가 ' + fmt(price) + '원 기준 · 전기차',
+          detail: '과세표준(차량가격 ÷ 1.1)의 7% = ' + fmt(acqTax) + '원 (7~10인승 승용 기준)',
+          note: (i.buyingCar ? '등록일부터 1년 안에 팔면 면제받은 취득세를 토해낼 수 있습니다. ' : '올해 차를 살 계획이면 체크하면 연간 합계에 넣어 계산합니다. ') +
+            '15인승 이하 승합·1톤 이하 화물은 비영업용 취득세율 5%(' + fmt(acqTaxVanTruck) + '원)가 적용됩니다.',
+          apply: [{ name: '차량등록사업소', url: '' }],
+          where: '신청: 등록할 때 함께 신청',
+          guide: 'guides/car-tax.html'
+        });
+
+        items.push({
+          id: 'car_istex',
+          group: 'once',
+          title: '개별소비세·교육세 면제',
+          amount: i.buyingCar ? istex + istexEdu : 0,
+          annual: 0,
+          once: istex + istexEdu,
+          status: i.buyingCar ? 'on' : 'partial',
+          meta: '장애인 1명당 1대, 개별소비세 500만 원 한도',
+          detail: '개별소비세 ' + fmt(istex) + '원 + 교육세 ' + fmt(istexEdu) + '원(개별소비세의 30%)',
+          note: '7~10인승 승용 전기차 기준입니다. 15인승 이하 승합·1톤 이하 화물은 원래 개별소비세 과세 대상이 아니어서 개별소비세 면제가 없습니다. ' +
+            (i.buyingCar ? '5년 안에 용도를 바꾸거나 팔면 면제세액을 내야 합니다.' : '구입 예정일 때만 합계에 반영됩니다.'),
+          apply: [{ name: '관할 세무서', url: '' }]
+        });
+        return;
+      }
+
+      if (isEv) {
+        // 일반 전기승용(6인승 이하) — 배기량이 없어 지자체 해석이 갈리는 부분은 확정된 혜택만 합계에 반영
+        items.push({
+          id: 'car_tax',
+          group: 'yearly',
+          title: '자동차세 면제 (지자체 확인 필요)',
+          amount: 0,
+          annual: 0,
+          status: 'partial',
+          meta: '일반 전기승용(6인승 이하) · 전액 면제 시 연 ' + fmt(evTaxYear) + '원',
+          detail: '전기차 자동차세는 연 100,000원 × 1.3(지방교육세 30%)' + (agePct ? ' × 차령 경감 ' + agePct + '%' : '') + ' = ' + fmt(evTaxYear) + '원입니다. 지방세특례제한법 제17조는 "배기량 2,000cc 이하" 승용차를 대상으로 해 배기량이 없는 6인승 이하 전기승용차는 지자체에 따라 해석이 다릅니다.',
+          note: '심한 장애인이라도 6인승 이하 전기승용차의 자동차세 전액 면제 여부는 관할 시·군·구 세무과에 먼저 확인하세요. 확정되지 않아 합계에는 넣지 않았습니다.',
+          apply: [
+            { name: '위택스', url: 'https://www.wetax.go.kr' },
+            { name: '차량등록사업소', url: '' }
+          ],
+          where: '신청: 시·군·구 차량등록사업소(세무과)',
+          guide: 'guides/car-tax.html'
+        });
+
+        items.push({
+          id: 'car_acq',
+          group: 'once',
+          title: '취득세 감면 (일반 전기차)',
+          amount: i.buyingCar ? evAcqDiscount : 0,
+          annual: 0,
+          once: evAcqDiscount,
+          status: i.buyingCar ? 'on' : 'partial',
+          meta: '차량 구입가 ' + fmt(price) + '원 기준 · 최대 140만 원 공제',
+          detail: acqTax <= CAR.evAcqCap
+            ? '취득세 ' + fmt(acqTax) + '원(과세표준의 7%) — 140만 원 이하라 일반 전기차 취득세 전액 감면'
+            : '취득세 ' + fmt(acqTax) + '원(과세표준의 7%) − 140만 원 공제 = ' + fmt(evAcqDiscount) + '원 절감',
+          note: '배기량 없는 6인승 이하 전기승용차는 장애인 전액 면제 적용 여부를 관할 시·군·구 세무과에 확인하세요. 전액 면제되면 ' + fmt(acqTax) + '원이 됩니다. 위 금액은 확정된 일반 전기차 취득세 감면(지방세특례제한법 제66조④, 2026년 12월 31일까지 취득분)만 반영한 것입니다.',
+          apply: [{ name: '차량등록사업소', url: '' }],
+          where: '신청: 등록할 때 함께 신청',
+          guide: 'guides/car-tax.html'
+        });
+
+        items.push({
+          id: 'car_istex',
+          group: 'once',
+          title: '개별소비세·교육세 면제',
+          amount: i.buyingCar ? istex + istexEdu : 0,
+          annual: 0,
+          once: istex + istexEdu,
+          status: i.buyingCar ? 'on' : 'partial',
+          meta: '장애인 1명당 1대, 개별소비세 500만 원 한도 · 승용 전기차',
+          detail: '개별소비세 ' + fmt(istex) + '원 + 교육세 ' + fmt(istexEdu) + '원(개별소비세의 30%)',
+          note: '개별소비세법 제18조에는 배기량·승차정원 제한이 없어 6인승 이하 전기승용차도 500만 원 한도 면제 대상입니다. 일반 전기차 개별소비세 감면(300만 원 한도)과 중복되지 않아 한도가 더 큰 장애인 면제로 계산했습니다. ' +
+            (i.buyingCar ? '5년 안에 용도를 바꾸거나 팔면 면제세액을 내야 합니다.' : '구입 예정일 때만 합계에 반영됩니다.'),
+          apply: [{ name: '관할 세무서', url: '' }]
         });
         return;
       }
@@ -506,7 +634,7 @@
             amount: won(d),
             annual: won(d * 12),
             status: 'on',
-            meta: '장애인이 승차한 2,000cc 이하 차량',
+            meta: i.car === 'ev' ? '장애인이 승차한 전기차' : '장애인이 승차한 2,000cc 이하 차량',
             detail: '월 ' + fmt(toll) + '원의 50% = ' + fmt(won(d)) + '원',
             note: '장애인 통합복지카드에 하이패스 감면을 등록해야 자동 적용됩니다.',
             apply: [{ name: '고속도로 통행료 홈페이지', url: 'https://www.hipass.co.kr' }],
@@ -635,7 +763,10 @@
       notes.push('<strong>에너지바우처</strong>를 함께 받을 수 있는지 확인하세요. 여름철 전기, 겨울철 가스 요금을 별도로 차감해 주는 제도입니다(전기·가스 감면과 별개).');
     }
     if (severe && i.car === 'none') {
-      notes.push('<strong>차를 마련할 계획이라면</strong> 2,000cc 이하로 고르면 취득세·자동차세·개별소비세 면제 대상이 됩니다. 계약 전에 명의와 배기량을 확인하세요.');
+      notes.push('<strong>차를 마련할 계획이라면</strong> 2,000cc 이하 승용차 또는 7~10인승 승용·15인승 이하 승합·1톤 이하 화물(전기차 포함)을 고르면 취득세·자동차세·개별소비세 면제 대상이 됩니다. 6인승 이하 전기차는 관할 세무과에 확인하세요.');
+    }
+    if (severe && i.car === 'ev' && i.evType !== 'multi') {
+      notes.push('<strong>6인승 이하 전기승용차라면</strong> 장애인 자동차세·취득세 전액 면제 여부는 관할 시·군·구 세무과에 확인하세요. 합계에는 확정된 일반 전기차 취득세 감면(최대 140만 원 공제)과 개별소비세 500만 원 한도 면제만 넣었습니다.');
     }
 
     var monthlyFixed = 0, annualFromMonthly = 0, annualOnly = 0, onceTotal = 0;
@@ -720,6 +851,7 @@
       data[k] = el ? num(el.value) : DEFAULTS[k];
     });
     data.car = ($('input[name="car"]:checked', form) || {}).value || DEFAULTS.car;
+    data.evType = ($('input[name="evType"]:checked', form) || {}).value || DEFAULTS.evType;
     data.buyingCar = $('#buyingCar') ? $('#buyingCar').checked : false;
     data.assistivePlan = $('#assistivePlan') ? $('#assistivePlan').checked : false;
     return data;
@@ -938,6 +1070,7 @@
       el.value = el.hasAttribute('data-money') ? fmt(num(v)) : v;
     });
     $$('input[name="car"]').forEach(function (r) { r.checked = r.value === (data.car || DEFAULTS.car); });
+    $$('input[name="evType"]').forEach(function (r) { r.checked = r.value === (data.evType || DEFAULTS.evType); });
     $$('input[name="tenure"]').forEach(function (r) { r.checked = r.value === (data.tenure || DEFAULTS.tenure); });
     syncConditional();
   }
@@ -956,6 +1089,12 @@
     var car = ($('input[name="car"]:checked') || {}).value;
     var detail = $('#carDetail');
     if (detail) detail.hidden = car === 'none';
+    var ccField = $('#carCcField');
+    if (ccField) ccField.hidden = car === 'ev'; // 전기차는 배기량 입력 불필요
+    var evField = $('#evTypeField');
+    if (evField) evField.hidden = car !== 'ev';
+    var carRow = $('#carBasicRow');
+    if (carRow) carRow.style.gridTemplateColumns = car === 'ev' ? '1fr' : '';
     var ap = $('#assistivePlan');
     var apBox = $('#assistiveDetail');
     if (apBox) apBox.hidden = !(ap && ap.checked);
@@ -1159,6 +1298,7 @@
     },
     fmt: fmt,
     assistiveSupport: assistiveSupport,
+    evCarTax: evCarTax,
     isPersonalBudgetRegion: isPersonalBudgetRegion
   };
 

@@ -15,7 +15,7 @@ window.__GA4_STATIC = true;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>장애인 복지·감면 계산기 2026 | 전기·가스·통신·자동차·교통 감면 한 번에</title>
 <meta name="description" content="장애 정도와 거주지, 가구 조건만 넣으면 전기요금·도시가스·통신비·자동차세·고속도로·지하철 감면액을 한 번에 계산합니다. 항목별 신청처와 2026년 기준 금액도 함께 확인하세요.">
-<meta name="keywords" content="장애인 복지 감면, 전기요금 감지할인, 도시가스 경감, 통신비 감면, 장애인 자동차세 면제, 고속도로 통행료 할인, 보조공학기기, 장애인 개인예산제">
+<meta name="keywords" content="장애인 복지 감면, 전기요금 감지할인, 도시가스 경감, 통신비 감면, 장애인 자동차세 면제, 전기차 자동차세 면제, 전기차 취득세 감면, 고속도로 통행료 할인, 보조공학기기, 장애인 개인예산제">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0f2e52">
 <meta property="og:type" content="website">
@@ -230,10 +230,19 @@ window.__GA4_STATIC = true;
               <label><input type="radio" name="car" value="none" checked><span class="dot"></span><span class="seg-text">차량 없음</span></label>
               <label><input type="radio" name="car" value="under"><span class="dot"></span><span class="seg-text">2,000cc 이하 승용차<small>7~10인승 승용·승합·1톤 화물도 포함</small></span></label>
               <label><input type="radio" name="car" value="over"><span class="dot"></span><span class="seg-text">2,000cc 초과 승용차</span></label>
+              <label><input type="radio" name="car" value="ev"><span class="dot"></span><span class="seg-text">전기차 (EV)<small>배기량 없음 · 세부 유형에 따라 감면이 달라집니다</small></span></label>
             </div>
             <div class="subfields" id="carDetail" hidden>
-              <div class="input-row input-row--2">
-                <div class="field">
+              <div class="field" id="evTypeField" hidden>
+                <span class="field-label">전기차 세부 유형</span>
+                <div class="segmented">
+                  <label><input type="radio" name="evType" value="general" checked><span class="dot"></span><span class="seg-text">일반 전기승용<small>6인승 이하 승용</small></span></label>
+                  <label><input type="radio" name="evType" value="multi"><span class="dot"></span><span class="seg-text">7~10인승 전기승용 · 15인승 이하 승합 · 1톤 화물<small>정원·적재량 기준이라 배기량 제한 없이 면제 대상</small></span></label>
+                </div>
+                <span class="hint">6인승 이하 전기승용차는 배기량이 없어 장애인 전액 면제 여부를 관할 시·군·구 세무과에 확인해야 합니다. 선택한 유형에 따라 계산이 달라집니다.</span>
+              </div>
+              <div class="input-row input-row--2" id="carBasicRow">
+                <div class="field" id="carCcField">
                   <label for="carCc">배기량 (cc)</label>
                   <div class="money-field"><input type="text" inputmode="numeric" data-money id="carCc" value="1600" autocomplete="off"><span class="unit">cc</span></div>
                 </div>
@@ -385,7 +394,7 @@ window.__GA4_STATIC = true;
         </div>
         <div class="panel">
           <h3>4. 2,000cc 초과는 대상 아님</h3>
-          <p class="small" style="margin:0">승용차 기준입니다. 7~10인승 승용차, 15인승 이하 승합차, 1톤 이하 화물차는 배기량 제한 없이 대상입니다.</p>
+          <p class="small" style="margin:0">승용차 기준입니다. 7~10인승 승용차, 15인승 이하 승합차, 1톤 이하 화물차는 배기량 제한 없이 대상입니다. 전기차는 세부 유형(6인승 이하 / 7~10인승·승합·화물)에 따라 달라집니다.</p>
         </div>
         <div class="panel">
           <h3>5. 명의와 공동명의</h3>
@@ -405,7 +414,7 @@ window.__GA4_STATIC = true;
         <a class="gcard" href="guides/electricity.html"><span class="k">요금</span><span class="t">전기요금 복지할인 총정리</span><span class="d">월 16,000원, 여름철 20,000원. 신청 한 번으로 매달 자동 적용됩니다.</span></a>
         <a class="gcard" href="guides/gas.html"><span class="k">요금</span><span class="t">도시가스 요금 경감</span><span class="d">동절기 72,000원, 그 외 9,900원. 기본요금은 할인 대상이 아닙니다.</span></a>
         <a class="gcard" href="guides/telecom.html"><span class="k">요금</span><span class="t">통신비 35% 감면</span><span class="d">휴대폰 35%, 인터넷 30%. ARS 1523으로 3분이면 신청됩니다.</span></a>
-        <a class="gcard" href="guides/car-tax.html"><span class="k">세금</span><span class="t">자동차 세금 면제 기준</span><span class="d">취득세·자동차세·개별소비세. 2,000cc와 명의 요건을 정리했습니다.</span></a>
+        <a class="gcard" href="guides/car-tax.html"><span class="k">세금</span><span class="t">자동차 세금 면제 기준</span><span class="d">취득세·자동차세·개별소비세. 2,000cc·전기차 세부 유형과 명의 요건을 정리했습니다.</span></a>
         <a class="gcard" href="guides/transport.html"><span class="k">교통</span><span class="t">통행료·지하철·주차 감면</span><span class="d">고속도로 50%, 지하철 무임, 공영주차장 50%와 카드 발급 방법.</span></a>
         <a class="gcard" href="guides/assistive-devices.html"><span class="k">지원</span><span class="t">보조공학기기 신청 방법</span><span class="d">1,500만/2,000만 원 한도와 90%·95% 지원 계산식.</span></a>
         <a class="gcard" href="guides/personal-budget.html"><span class="k">지원</span><span class="t">장애인 개인예산제 안내</span><span class="d">내 바우처 급여의 20%를 직접 고르는 제도, 참여 지역 목록.</span></a>
@@ -418,7 +427,7 @@ window.__GA4_STATIC = true;
       <h2>자주 묻는 질문</h2>
       <details class="faq"><summary>계산 결과대로 실제로 그만큼 아낄 수 있나요?</summary><div class="a"><p>대부분 비슷하지만 정확히 일치하지는 않습니다. 요금 감면은 '한도'라서 실제 요금이 한도보다 적으면 요금만큼만 깎입니다. 예를 들어 전기요금이 10,000원이면 16,000원을 다 받지 못합니다.</p></div></details>
       <details class="faq"><summary>장애 등록만 하면 자동으로 감면되나요?</summary><div class="a"><p>아니요. 전기·가스·통신·자동차 세금은 모두 신청해야 적용됩니다. 신청한 달부터 적용되고 지난 사용분은 소급되지 않으므로, 자격이 생기면 바로 신청하는 편이 좋습니다.</p></div></details>
-      <details class="faq"><summary>심하지 않은 장애도 받을 수 있는 게 있나요?</summary><div class="a"><p>있습니다. 통신요금 35% 감면, 도시철도 무임, 고속도로 통행료 50%, 공영주차장 감면, 철도 할인(주중 KTX·새마을 30%, 무궁화 50%), 보조공학기기 지원이 해당됩니다. 전기·도시가스·자동차 세금은 심한 장애만 대상입니다.</p></div></details>
+      <details class="faq"><summary>심하지 않은 장애도 받을 수 있는 게 있나요?</summary><div class="a"><p>있습니다. 통신요금 35% 감면, 도시철도 무임, 고속도로 통행료 50%, 공영주차장 감면, 철도 할인(주중 KTX·새마을 30%, 무궁화 50%), 보조공학기기 지원이 해당됩니다. 전기·도시가스·자동차 세금은 심한 장애만 대상입니다(전기차는 장애 정도와 무관한 일반 전기차 취득세 감면 최대 140만 원을 따로 받을 수 있습니다).</p></div></details>
       <details class="faq"><summary>입력한 정보가 저장되나요?</summary><div class="a"><p>입력값은 서버로 전송되지 않고 내 브라우저(localStorage)에만 저장됩니다. '처음부터 다시 입력'을 누르면 지워집니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 있습니다.</p></div></details>
       <details class="faq"><summary>금액은 언제 바뀌나요?</summary><div class="a"><p>전기·도시가스 요금 감면은 산업통상부 고시와 한전 약관으로, 자동차 세금은 지방세특례제한법 개정으로 바뀝니다. 자동차 취득세·자동차세 면제는 2027년 12월 31일까지 시행이 정해져 있어 연장 여부를 그때 확인해야 합니다.</p></div></details>
       <p class="small" style="margin-top:16px"><a href="guides/faq.html">자주 묻는 질문 전체 보기 →</a></p>
