@@ -194,9 +194,9 @@
     return Math.min(0.5, (age - 2) * 0.05);
   }
 
-  // 전기차 비영업용 승용 자동차세 = 100,000원 × (1 − 차령 경감) × 1.3(지방교육세 30%)
-  function evCarTax(age) {
-    return won(CAR.evTaxBase * (1 - ageReduction(num(age))) * (1 + CAR.localEduRate));
+  // 전기차 비영업용 승용 자동차세 = 100,000원 × 1.3(지방교육세 30%). 차령 경감은 배기량 과세 승용차만(지방세법 제127조 1항 2호)
+  function evCarTax() {
+    return won(CAR.evTaxBase * (1 + CAR.localEduRate));
   }
 
   function assistiveSupport(price, severe) {
@@ -409,7 +409,7 @@
       var age = num(i.carAge) || 1;
       var baseTax = cc * carTaxRate(cc);
       var iceTaxYear = won(baseTax * (1 - ageReduction(num(i.carAge))) * (1 + CAR.localEduRate)); // 자동차세 + 지방교육세
-      var evTaxYear = evCarTax(age); // 전기차 100,000원 + 지방교육세 30% × 차령 경감
+      var evTaxYear = evCarTax(); // 전기차 정액 100,000원 + 지방교육세 30%
       var taxYear = isEv ? evTaxYear : iceTaxYear;
       var price = num(i.carPrice);
       var acqStd = price / 1.1; // 과세표준(부가세 제외)
@@ -458,7 +458,7 @@
           annual: evTaxYear,
           status: 'on',
           meta: '심한 장애인 명의 또는 가족 공동명의 1대 · 전기차',
-          detail: '전기차 비영업용 자동차세 100,000원 × 1.3(지방교육세 30%)' + (agePct ? ' × 차령 경감 ' + agePct + '%' : '') + ' = 연 ' + fmt(evTaxYear) + '원',
+          detail: '전기차 비영업용 자동차세 100,000원 × 1.3(지방교육세 30%) = 연 ' + fmt(evTaxYear) + '원',
           note: '7~10인승 승용·15인승 이하 승합·1톤 이하 화물은 정원·적재량 기준이라 배기량이 없는 전기차도 전액 면제 대상입니다. 면제 기한은 2027년 12월 31일 등록분까지입니다.',
           apply: [
             { name: '위택스', url: 'https://www.wetax.go.kr' },
@@ -512,7 +512,7 @@
           annual: 0,
           status: 'partial',
           meta: '일반 전기승용(6인승 이하) · 전액 면제 시 연 ' + fmt(evTaxYear) + '원',
-          detail: '전기차 자동차세는 연 100,000원 × 1.3(지방교육세 30%)' + (agePct ? ' × 차령 경감 ' + agePct + '%' : '') + ' = ' + fmt(evTaxYear) + '원입니다. 지방세특례제한법 제17조는 "배기량 2,000cc 이하" 승용차를 대상으로 해 배기량이 없는 6인승 이하 전기승용차는 지자체에 따라 해석이 다릅니다.',
+          detail: '전기차 자동차세는 연 100,000원 × 1.3(지방교육세 30%) = ' + fmt(evTaxYear) + '원입니다. 지방세특례제한법 제17조는 "배기량 2,000cc 이하" 승용차를 대상으로 해 배기량이 없는 6인승 이하 전기승용차는 지자체에 따라 해석이 다릅니다.',
           note: '심한 장애인이라도 6인승 이하 전기승용차의 자동차세 전액 면제 여부는 관할 시·군·구 세무과에 먼저 확인하세요. 확정되지 않아 합계에는 넣지 않았습니다.',
           apply: [
             { name: '위택스', url: 'https://www.wetax.go.kr' },
@@ -1119,7 +1119,7 @@
     var adsenseReady = !!cfg.adsenseClient;
     var adfitReady = !!(cfg.adfitUnits && Object.keys(cfg.adfitUnits).some(function (k) { return cfg.adfitUnits[k]; }));
 
-    if (adsenseReady && !document.querySelector('script[src*="adsbygoogle.js"]')) {
+    if (adsenseReady && !document.querySelector('meta[name="robots"][content*="noindex"]') && !document.querySelector('script[src*="adsbygoogle.js"]')) {
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(cfg.adsenseClient);
