@@ -47,21 +47,21 @@ window.SITE_CONFIG = {
         {
           title: '휴대용 경사로 (차량·계단용 접이식)',
           desc: '차에 실어 두고 계단이나 높은 문턱을 넘을 때 쓰는 접이식 경사판. 접으면 부피가 작아집니다.',
-          price: '159,000원 (정가 198,750원, 20% 할인)',
+          price: '', // 가격은 수시로 바뀌므로 적지 않습니다
           href: 'https://link.coupang.com/a/jpYqRIMteS?subId=webapp01',
           tag: '이동'
         },
         {
           title: '문턱 경사대 (1~7cm, 2개입)',
           desc: '집 안 문턱·화장실 턱처럼 낮은 높이를 없애는 고경도 경사대. 휠체어와 로봇청소기가 함께 지나갈 수 있습니다.',
-          price: '22,800원 (정가 33,000원, 30% 할인)',
+          price: '', // 가격은 수시로 바뀌므로 적지 않습니다
           href: 'https://link.coupang.com/a/jpYsZFIPU4?subId=webapp01',
           tag: '이동'
         },
         {
           title: '충전식 LED 센서등 (모션감지, 부착형)',
           desc: '밤에 복도나 화장실로 갈 때 손대지 않아도 켜지는 충전식 센서등. 콘센트 없이 붙여 씁니다.',
-          price: '6,630원 (정가 13,000원, 49% 할인)',
+          price: '', // 가격은 수시로 바뀌므로 적지 않습니다
           href: 'https://link.coupang.com/a/jpYuCngvsW?subId=webapp01',
           tag: '생활'
         }
